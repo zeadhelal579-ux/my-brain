@@ -1,0 +1,381 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my brain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="StyleSheet1.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    <div class="mac-window">
+        <aside class="sidebar">
+            <div class="mac-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="daily-notes"><i class="fa-solid fa-pen-nib"></i> Daily notes</li>
+                <li data-target="moments"><i class="fa-solid fa-bolt"></i> Moments</li>
+                <li data-target="all-notes" class="border-bottom"><i class="fa-regular fa-file-lines"></i> All Notes</li>
+
+                <li data-target="tasks"><i class="fa-regular fa-circle-check"></i> Tasks</li>
+                <li data-target="projects"><i class="fa-regular fa-folder"></i> Projects</li>
+                <li data-target="university"><i class="fa-solid fa-graduation-cap"></i> University</li>
+                <li data-target="ideas"><i class="fa-regular fa-lightbulb"></i> Ideas</li>
+                <li data-target="meetings"><i class="fa-regular fa-calendar-check"></i> Meetings</li>
+                <li data-target="courses"><i class="fa-solid fa-laptop-code"></i> Courses</li>
+                <li data-target="books"><i class="fa-solid fa-book"></i> Books</li>
+                <li data-target="personal"><i class="fa-solid fa-book-bookmark"></i> Personal</li>
+                <li data-target="drawing"><i class="fa-solid fa-paintbrush"></i> Drawing</li>
+            </ul>
+            <div class="sidebar-user hidden" id="user-profile">
+                <img src="https://ui-avatars.com/api/?name=User&background=2e3a34&color=fff" alt="User" class="user-avatar" id="user-avatar">
+                <div class="user-info">
+                    <span id="user-name" class="name">User Name</span>
+                    <button id="logout-btn" class="logout-text">Sign Out</button>
+                </div>
+            </div>
+            <button id="login-btn" class="btn auth-btn">Sign In</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="date-header">
+                    <h1 id="current-date-title">Today</h1>
+                </div>
+                <div class="header-tools">
+                    <button class="icon-btn search-trigger" id="focus-btn"><i class="fa-regular fa-eye-slash"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="icon-btn" id="calendar-btn"><i class="fa-regular fa-calendar"></i></button>
+                    <input type="date" id="date-picker" style="position:absolute; visibility:hidden; width:0; height:0;">
+                    <button class="icon-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </header>
+
+            <div class="search-bar hidden" id="search-container">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="global-search" placeholder="Search everywhere...">
+            </div>
+
+            <!-- Daily Notes -->
+            <section class="tab-content active" id="daily-notes" data-category="DailyNotes">
+                <div class="input-glass">
+                    <input type="text" placeholder="Start writing right here..." class="note-input">
+                    <button class="icon-btn record-ring audio-btn"><i class="fa-solid fa-microphone"></i></button>
+                    <button class="add-ring add-btn" title="Quick Add"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Moments -->
+            <section class="tab-content" id="moments" data-category="Moments">
+                <div class="input-glass">
+                    <input type="text" placeholder="Jot down quick thoughts..." class="note-input">
+                    <button class="icon-btn record-ring audio-btn"><i class="fa-solid fa-microphone"></i></button>
+                    <button class="add-ring add-btn" title="Quick Add"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- All Notes -->
+            <section class="tab-content" id="all-notes" data-category="AllNotes">
+                <ul class="notes-list cards-grid" id="all-notes-list"></ul>
+            </section>
+
+            <!-- Tasks -->
+            <section class="tab-content" id="tasks" data-category="Tasks">
+                <div class="task-subtabs">
+                    <button class="task-subtab-btn active" data-tasktab="TasksDaily">Daily Tasks</button>
+                    <button class="task-subtab-btn" data-tasktab="TasksWeekly">Weekly Tasks</button>
+                    <button class="task-subtab-btn" data-tasktab="TasksMonthly">Monthly Tasks</button>
+                </div>
+
+                <div class="study-timer-box">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span id="timer-display">00:00</span>
+                    <input type="number" id="timer-minutes" placeholder="Minutes" min="1" max="180">
+                    <button id="timer-start-btn" class="mini-btn">Start</button>
+                    <button id="timer-stop-btn" class="mini-btn hidden">Stop</button>
+                </div>
+
+                <div class="task-pane active" id="pane-TasksDaily" data-category="TasksDaily">
+                    <div class="input-glass">
+                        <input type="text" placeholder="Add a daily task..." class="note-input">
+                        <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                    </div>
+                    <ul class="notes-list cards-grid task-list"></ul>
+                </div>
+                <div class="task-pane" id="pane-TasksWeekly" data-category="TasksWeekly">
+                    <div class="input-glass">
+                        <input type="text" placeholder="Add a weekly task..." class="note-input">
+                        <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                    </div>
+                    <ul class="notes-list cards-grid task-list"></ul>
+                </div>
+                <div class="task-pane" id="pane-TasksMonthly" data-category="TasksMonthly">
+                    <div class="input-glass">
+                        <input type="text" placeholder="Add a monthly task..." class="note-input">
+                        <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                    </div>
+                    <ul class="notes-list cards-grid task-list"></ul>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="tab-content" id="projects" data-category="Projects">
+                <div class="input-glass">
+                    <input type="text" placeholder="Log project updates..." class="note-input">
+                    <button class="icon-btn record-ring audio-btn"><i class="fa-solid fa-microphone"></i></button>
+                    <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- University -->
+            <section class="tab-content" id="university" data-category="University">
+                <div class="uni-header">
+                    <button id="uni-back-btn" class="mini-btn hidden"><i class="fa-solid fa-arrow-left"></i> Back to Subjects</button>
+                    <h3 id="uni-current-subject-title" class="hidden"></h3>
+                </div>
+
+                <div id="uni-subjects-view">
+                    <div class="input-glass">
+                        <input type="text" id="uni-subject-input" placeholder="Add a subject (e.g. Math)..." class="note-input">
+                        <button class="add-ring" id="uni-add-subject-btn"><i class="fa-solid fa-circle-check"></i></button>
+                    </div>
+                    <ul class="subjects-grid" id="uni-subjects-list"></ul>
+                </div>
+
+                <div id="uni-subject-notes-view" class="hidden">
+                    <div class="input-glass">
+                        <input type="text" placeholder="Add study notes..." class="note-input">
+                        <button class="icon-btn record-ring audio-btn"><i class="fa-solid fa-microphone"></i></button>
+                        <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                    </div>
+                    <ul class="notes-list cards-grid" id="uni-subject-notes-list"></ul>
+                </div>
+            </section>
+
+            <!-- Ideas -->
+            <section class="tab-content" id="ideas" data-category="Ideas">
+                <div class="input-glass">
+                    <input type="text" placeholder="Capture a new spark..." class="note-input">
+                    <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Meetings -->
+            <section class="tab-content" id="meetings" data-category="Meetings">
+                <div class="input-glass meeting-input-glass">
+                    <input type="text" placeholder="Meeting minutes..." class="note-input">
+                    <input type="datetime-local" id="meeting-time-input" class="meeting-time-input" title="Meeting time">
+                    <select id="meeting-reminder-select" class="meeting-reminder-select" title="Remind me before">
+                        <option value="0">No reminder</option>
+                        <option value="5">5 min before</option>
+                        <option value="10" selected>10 min before</option>
+                        <option value="30">30 min before</option>
+                        <option value="60">1 hour before</option>
+                    </select>
+                    <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Courses -->
+            <section class="tab-content" id="courses" data-category="Courses">
+                <div class="input-glass">
+                    <input type="text" placeholder="Course progress..." class="note-input">
+                    <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Books -->
+            <section class="tab-content" id="books" data-category="Books">
+                <div class="input-glass book-inputs-container">
+                    <input type="text" id="bk-title" placeholder="Book Name" class="note-input">
+                    <input type="text" id="bk-chapter" placeholder="Chapter" class="note-input split-input">
+                    <input type="number" id="bk-page" placeholder="Page" class="note-input split-input">
+                    <button class="add-ring" id="custom-book-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Personal -->
+            <section class="tab-content" id="personal" data-category="Personal">
+                <div class="input-glass">
+                    <input type="text" placeholder="Personal journals..." class="note-input">
+                    <button class="add-ring add-btn"><i class="fa-solid fa-circle-check"></i></button>
+                </div>
+                <ul class="notes-list cards-grid"></ul>
+            </section>
+
+            <!-- Drawing -->
+            <section class="tab-content" id="drawing" data-category="Drawing">
+                <div class="drawing-layout">
+                    <div class="drawing-toolbar">
+                        <div class="tool-group">
+                            <label>Paper</label>
+                            <div class="swatches" id="paper-color-swatches">
+                                <span class="swatch" data-paper="#ffffff" style="background:#ffffff"></span>
+                                <span class="swatch" data-paper="#19211d" style="background:#19211d"></span>
+                                <span class="swatch" data-paper="#fdf6e3" style="background:#fdf6e3"></span>
+                                <span class="swatch" data-paper="#eef3ff" style="background:#eef3ff"></span>
+                            </div>
+                        </div>
+                        <div class="tool-group">
+                            <label>Pen</label>
+                            <input type="color" id="pen-color-picker" value="#378b54">
+                        </div>
+                        <div class="tool-group">
+                            <label>Size</label>
+                            <input type="range" id="pen-size-range" min="1" max="40" value="4">
+                        </div>
+                        <div class="tool-group">
+                            <button class="mini-btn toggle-btn" id="straight-line-toggle" title="Snap to straight line"><i class="fa-solid fa-ruler"></i></button>
+                            <button class="mini-btn" id="eraser-btn" title="Eraser"><i class="fa-solid fa-eraser"></i></button>
+                            <button class="mini-btn" id="rect-tool-btn" title="Rectangle"><i class="fa-regular fa-square"></i></button>
+                            <button class="mini-btn" id="circle-tool-btn" title="Circle"><i class="fa-regular fa-circle"></i></button>
+                            <button class="mini-btn" id="pen-tool-btn" title="Pen"><i class="fa-solid fa-pen"></i></button>
+                        </div>
+                        <div class="tool-group">
+                            <button class="mini-btn" id="undo-draw-btn" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button class="mini-btn" id="clear-draw-btn" title="Clear"><i class="fa-solid fa-trash"></i></button>
+                            <button class="mini-btn" id="image-underlay-btn" title="Add image background"><i class="fa-regular fa-image"></i></button>
+                            <input type="file" id="drawing-image-input" accept="image/*" style="display:none;">
+                        </div>
+                        <div class="tool-group">
+                            <button class="mini-btn save-btn" id="save-drawing-btn" title="Save drawing"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                        </div>
+                    </div>
+
+                    <div class="drawing-canvas-area">
+                        <canvas id="drawing-canvas" width="900" height="560"></canvas>
+                    </div>
+
+                    <div class="drawing-side-panel">
+                        <h4>Notes</h4>
+                        <textarea id="drawing-notes-input" placeholder="Write notes about this drawing..."></textarea>
+                        <h4>Saved Drawings</h4>
+                        <ul class="drawing-gallery" id="drawing-gallery-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Quick Capture Bar (Triple-Tab) -->
+    <div id="quick-capture-bar" class="quick-capture-bar hidden">
+        <i class="fa-solid fa-bolt"></i>
+        <input type="text" id="quick-capture-input" placeholder="Quick capture to Moments... (Enter to save, Esc to close)">
+        <button id="quick-capture-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Note Editor / Viewer Modal -->
+    <div id="note-modal-overlay" class="modal-overlay hidden">
+        <div class="note-modal">
+            <div class="note-modal-header">
+                <input type="text" id="note-modal-title" placeholder="Title..." class="note-modal-title-input">
+                <div class="note-modal-header-actions">
+                    <button class="modal-icon-btn" id="note-modal-pin"><i class="fa-regular fa-bookmark"></i></button>
+                    <button class="modal-icon-btn" id="note-modal-lock"><i class="fa-solid fa-lock-open"></i></button>
+                    <button class="modal-icon-btn" id="note-modal-delete"><i class="fa-solid fa-trash"></i></button>
+                    <button class="modal-icon-btn" id="note-modal-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- NEW: Category Dropdown -->
+            <div class="note-modal-category-wrapper" style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                <label style="color:var(--text-secondary); font-size:13px; font-weight:500;">Move to:</label>
+                <select id="note-modal-category" style="background:var(--card-bg); color:white; border:1px solid var(--border-color); padding:6px 12px; border-radius:6px; outline:none; font-size:13px; flex:1;">
+                    <option value="DailyNotes">Daily Notes</option>
+                    <option value="Moments">Moments</option>
+                    <option value="Projects">Projects</option>
+                    <option value="TasksDaily">Daily Tasks</option>
+                    <option value="TasksWeekly">Weekly Tasks</option>
+                    <option value="TasksMonthly">Monthly Tasks</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Meetings">Meetings</option>
+                    <option value="Courses">Courses</option>
+                    <option value="Books">Books</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Drawing">Drawing</option>
+                </select>
+            </div>
+
+            <div class="note-modal-colors" id="note-modal-colors">
+                <span class="color-dot" data-color="green"></span>
+                <span class="color-dot" data-color="yellow"></span>
+                <span class="color-dot" data-color="red"></span>
+                <span class="color-dot" data-color="blue"></span>
+                <span class="color-dot" data-color="purple"></span>
+                <span class="color-dot" data-color="brown"></span>
+            </div>
+
+            <div class="note-modal-toolbar">
+                <button class="modal-icon-btn" id="note-attach-image-btn" title="Add image"><i class="fa-regular fa-image"></i></button>
+                <button class="modal-icon-btn" id="note-attach-pdf-btn" title="Add PDF"><i class="fa-regular fa-file-pdf"></i></button>
+                <button class="modal-icon-btn" id="note-attach-code-btn" title="Add code block"><i class="fa-solid fa-code"></i></button>
+                <button class="modal-icon-btn" id="note-highlight-btn" title="Highlight selected text"><i class="fa-solid fa-highlighter"></i></button>
+                <button class="modal-icon-btn" id="note-emoji-btn" title="Insert emoji"><i class="fa-regular fa-face-smile"></i></button>
+                <input type="file" id="note-image-input" accept="image/*" style="display:none;" multiple>
+                <input type="file" id="note-pdf-input" accept="application/pdf" style="display:none;" multiple>
+            </div>
+            <div id="emoji-picker-panel" class="emoji-picker-panel hidden"></div>
+
+            <textarea id="note-modal-textarea" class="note-modal-textarea" placeholder="Write here..."></textarea>
+
+            <div id="note-modal-attachments" class="note-modal-attachments"></div>
+
+            <div class="note-modal-footer">
+                <span id="note-modal-timestamp" class="note-modal-timestamp"></span>
+                <button class="btn primary-btn" id="note-modal-save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="image-lightbox" class="modal-overlay hidden">
+        <img id="image-lightbox-img" src="" alt="preview">
+        <button id="image-lightbox-close" class="modal-icon-btn lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- PIN Modal -->
+    <div id="pin-modal-overlay" class="modal-overlay hidden">
+        <div class="pin-modal">
+            <h3 id="pin-modal-title">Enter PIN</h3>
+            <div class="pin-dots" id="pin-dots">
+                <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+            </div>
+            <div class="pin-keypad">
+                <button class="pin-key" data-key="1">1</button>
+                <button class="pin-key" data-key="2">2</button>
+                <button class="pin-key" data-key="3">3</button>
+                <button class="pin-key" data-key="4">4</button>
+                <button class="pin-key" data-key="5">5</button>ش
+                <button class="pin-key" data-key="6">6</button>
+                <button class="pin-key" data-key="7">7</button>
+                <button class="pin-key" data-key="8">8</button>
+                <button class="pin-key" data-key="9">9</button>
+                <button class="pin-key" id="pin-cancel-btn"><i class="fa-solid fa-xmark"></i></button>
+                <button class="pin-key" data-key="0">0</button>
+                <button class="pin-key" id="pin-backspace-btn"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+            <p id="pin-error-msg" class="pin-error hidden">Wrong PIN, try again.</p>
+        </div>
+    </div>
+
+    <!-- Undo Toast -->
+    <div id="undo-toast" class="undo-toast hidden">
+        <span id="undo-toast-msg">Note deleted</span>
+        <button id="undo-toast-btn">Undo</button>
+    </div>
+
+    <script type="module" src=".js"></script>
+</body>
+</html>

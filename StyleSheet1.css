@@ -1,0 +1,1166 @@
+﻿/* ==========================================================================
+   Base Styles & Variables
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-outside: #111513;
+    --window-bg: #19211d;
+    --sidebar-hover: #222b26;
+    --card-bg: #1e2823;
+    --border-color: #2a362f;
+    --text-primary: #f0f4f2;
+    --text-secondary: #8b9991;
+    --accent-green: #378b54;
+    --accent-glow: rgba(55, 139, 84, 0.4);
+    /* 6 Custom Note Colors */
+    --note-green: #2e4d3a;
+    --note-yellow: #5c5529;
+    --note-red: #5c2e2e;
+    --note-blue: #29445c;
+    --note-purple: #46295c;
+    --note-brown: #4d382e;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-outside);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, #1e2823 0%, #0a0d0c 100%);
+    z-index: -1;
+}
+
+/* ==========================================================================
+   Mac Window Layout
+   ========================================================================== */
+.mac-window {
+    width: 95vw;
+    max-width: 1400px;
+    height: 90vh;
+    background-color: var(--window-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--window-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.mac-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+    .dot.red {
+        background-color: #ff5f56;
+    }
+
+    .dot.yellow {
+        background-color: #ffbd2e;
+    }
+
+    .dot.green {
+        background-color: #27c93f;
+    }
+
+.nav-links {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+}
+
+    .nav-links li {
+        padding: 10px 15px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s;
+    }
+
+        .nav-links li i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            background-color: var(--sidebar-hover);
+            color: var(--text-primary);
+        }
+
+.border-bottom {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 15px !important;
+    padding-bottom: 15px !important;
+    border-radius: 0 !important;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+    .user-info .name {
+        color: var(--text-primary);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .user-info .logout-text {
+        color: var(--text-secondary);
+        font-size: 11px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        margin-top: 2px;
+    }
+
+        .user-info .logout-text:hover {
+            color: #ff5f56;
+        }
+
+.auth-btn {
+    width: 100%;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   Main Content Layout
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    padding: 40px 40px;
+    overflow-y: auto;
+    background-color: var(--window-bg);
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.date-header h1 {
+    font-size: 24px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.header-tools {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+    .icon-btn:hover {
+        background: var(--sidebar-hover);
+        color: var(--text-primary);
+    }
+
+/* Input Styles */
+.input-glass {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--window-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.note-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+}
+
+    .note-input::placeholder {
+        color: var(--text-secondary);
+    }
+
+.add-ring {
+    background: none;
+    border: 2px solid var(--accent-green);
+    color: var(--accent-green);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: all 0.2s;
+}
+
+    .add-ring:hover {
+        background: var(--accent-green);
+        color: white;
+    }
+
+.record-ring {
+    border: none;
+    width: auto;
+    height: auto;
+    padding: 5px;
+    box-shadow: none;
+}
+
+    .record-ring.recording {
+        color: #ff5f56;
+        animation: pulse 1.5s infinite;
+    }
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ==========================================================================
+   Advanced Grid Layout & Note Styles (Fixed Height, Expand on click)
+   ========================================================================== */
+.cards-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+    .cards-grid li {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 180px; /* Fixed height styling */
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    }
+
+        .cards-grid li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Color Classes for Notes */
+        .cards-grid li.color-green {
+            background-color: var(--note-green);
+        }
+
+        .cards-grid li.color-yellow {
+            background-color: var(--note-yellow);
+        }
+
+        .cards-grid li.color-red {
+            background-color: var(--note-red);
+        }
+
+        .cards-grid li.color-blue {
+            background-color: var(--note-blue);
+        }
+
+        .cards-grid li.color-purple {
+            background-color: var(--note-purple);
+        }
+
+        .cards-grid li.color-brown {
+            background-color: var(--note-brown);
+        }
+
+.note-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.note-title-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-text {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Truncate if exceeds fixed container */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.note-actions-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.note-meta {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+}
+
+.note-action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.note-card-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+    .note-card-btn:hover {
+        color: var(--text-primary);
+    }
+
+    .note-card-btn.pinned {
+        color: #ffbd2e;
+    }
+
+.delete-item-btn:hover {
+    color: #ff5f56;
+}
+
+/* Locked & Blurred Security Card state */
+.cards-grid li.card-locked .note-content {
+    filter: blur(6px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.cards-grid li.card-locked::before {
+    content: "\f023";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: var(--text-primary);
+    z-index: 5;
+    background: rgba(0,0,0,0.4);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   Tasks Section & Timer Layout
+   ========================================================================== */
+.task-subtabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.task-subtab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+    .task-subtab-btn.active, .task-subtab-btn:hover {
+        background: var(--sidebar-hover);
+        color: var(--text-primary);
+    }
+
+.study-timer-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    max-width: 450px;
+}
+
+    .study-timer-box i {
+        color: var(--accent-green);
+        font-size: 18px;
+    }
+
+#timer-display {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: monospace;
+}
+
+#timer-minutes {
+    width: 80px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 5px;
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.task-pane {
+    display: none;
+}
+
+    .task-pane.active {
+        display: block;
+    }
+
+/* Line through completed tasks functionality */
+.task-item-done .note-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   University View & Subjects
+   ========================================================================== */
+.subjects-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+    .subjects-grid li {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 25px 20px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-primary);
+        transition: all 0.2s;
+    }
+
+        .subjects-grid li:hover {
+            border-color: var(--accent-green);
+            background: var(--sidebar-hover);
+        }
+
+.uni-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Advanced Drawing (Canvas) Workspace Layout
+   ========================================================================== */
+.drawing-layout {
+    display: flex;
+    gap: 20px;
+    height: calc(90vh - 150px);
+}
+
+.drawing-toolbar {
+    width: 80px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+    .tool-group label {
+        font-size: 10px;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+    }
+
+.swatches {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+#pen-color-picker {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#pen-size-range {
+    width: 60px;
+    transform: rotate(-90deg);
+    margin: 20px 0;
+}
+
+.drawing-canvas-area {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+#drawing-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+.drawing-side-panel {
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .drawing-side-panel h4 {
+        font-size: 13px;
+        color: var(--text-primary);
+    }
+
+#drawing-notes-input {
+    width: 100%;
+    height: 120px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    resize: none;
+    outline: none;
+}
+
+.drawing-gallery {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .drawing-gallery li {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 8px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .drawing-gallery img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+/* ==========================================================================
+   Modals & Popups (PIN, Rich Text Modal, Quick Capture)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* Rich Text/Note Custom Modal View */
+.note-modal {
+    background: var(--window-bg);
+    border: 1px solid var(--border-color);
+    width: 600px;
+    max-width: 90vw;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.note-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-modal-title-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    width: 70%;
+}
+
+.note-modal-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+    .modal-icon-btn:hover {
+        color: var(--text-primary);
+    }
+
+    .modal-icon-btn.pinned {
+        color: #ffbd2e;
+    }
+
+.note-modal-colors {
+    display: flex;
+    gap: 8px;
+}
+
+.color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+    .color-dot:hover, .color-dot.active {
+        border-color: white;
+    }
+
+    .color-dot[data-color="green"] {
+        background: var(--note-green);
+    }
+
+    .color-dot[data-color="yellow"] {
+        background: var(--note-yellow);
+    }
+
+    .color-dot[data-color="red"] {
+        background: var(--note-red);
+    }
+
+    .color-dot[data-color="blue"] {
+        background: var(--note-blue);
+    }
+
+    .color-dot[data-color="purple"] {
+        background: var(--note-purple);
+    }
+
+    .color-dot[data-color="brown"] {
+        background: var(--note-brown);
+    }
+
+.note-modal-toolbar {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.note-modal-textarea {
+    width: 100%;
+    min-height: 150px;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+.note-modal-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.attachment-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.code-block-wrapper {
+    background: #0f1411;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+    width: 100%;
+    font-family: monospace;
+}
+
+.copy-code-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.note-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mini-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+    .mini-btn:hover {
+        background: var(--sidebar-hover);
+    }
+
+/* iOS Styled Secure PIN Modal Layout */
+.pin-modal {
+    background: #1c2420;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    width: 280px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+    .pin-modal h3 {
+        color: white;
+        margin-bottom: 20px;
+        font-weight: 500;
+        font-size: 16px;
+    }
+
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pin-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 50%;
+    transition: all 0.1s;
+}
+
+    .pin-dot.filled {
+        background: white;
+        border-color: white;
+        transform: scale(1.1);
+    }
+
+.pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    justify-items: center;
+}
+
+.pin-key {
+    width: 55px;
+    height: 55px;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.1s;
+}
+
+    .pin-key:hover {
+        background: rgba(255,255,255,0.15);
+    }
+
+#pin-cancel-btn, #pin-backspace-btn {
+    background: transparent;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.pin-error {
+    color: #ff5f56;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* Global Undo Toast Alert Notification - modified to bottom right */
+.undo-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px; /* changed from left:50% to right:30px */
+    transform: none; /* remove centering transform */
+    background: #2e3d34;
+    border: 1px solid var(--accent-green);
+    padding: 12px 24px;
+    border-radius: 50px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 5000;
+}
+
+    .undo-toast span {
+        color: white;
+        font-size: 14px;
+    }
+
+#undo-toast-btn {
+    background: transparent;
+    border: none;
+    color: #ffbd2e;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Quick Capture Bar Style (Triple-Tab Mode) */
+.quick-capture-bar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    max-width: 90vw;
+    background: #1e2823;
+    border: 1px solid var(--accent-green);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 15px var(--accent-glow);
+    padding: 14px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 4000;
+    animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translate(-50%, -30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+.quick-capture-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.quick-capture-bar i {
+    color: var(--accent-green);
+}
+
+#quick-capture-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Image Lightbox View Overlay */
+#image-lightbox {
+    z-index: 3000;
+}
+
+    #image-lightbox img {
+        max-width: 90vw;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: white;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Focus Mode System Settings */
+body.focus-mode .sidebar {
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    border: none;
+    overflow: hidden;
+}
+
+body.focus-mode .mac-dots {
+    display: none;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none !important;
+}
+/* ==========================================================================
+   CRITICAL FIX: Tab visibility switching (was missing entirely)
+   This is why ALL sections were showing stacked on top of each other.
+   ========================================================================== */
+.tab-content {
+    display: none;
+}
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.25s ease;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.attachment-pdf-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 70px;
+    height: 70px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    font-size: 9px;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 4px;
+    overflow: hidden;
+}
+
+    .attachment-pdf-chip i {
+        font-size: 20px;
+        color: #d4534a;
+    }
+
+mark {
+    background: rgba(212, 169, 43, 0.45);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+.drawing-gallery li {
+    justify-content: space-between;
+    cursor: default;
+}
+
+.gallery-delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+    .gallery-delete-btn:hover {
+        color: #ff5f56;
+    }
