@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from"https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 import { getDatabase, ref, set, get, remove, child } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
 
 // ==========================================================================
@@ -101,8 +101,6 @@ const auth = getAuth(firebaseApp);
 const db = getDatabase(firebaseApp);
 const googleAuthProvider = new GoogleAuthProvider();
 
-getRedirectResult(auth).catch(err => console.error("Redirect lifecycle initialization failed:", err));
-
 onAuthStateChanged(auth, (user) => {
     if (user) {
         currentUser = user;
@@ -117,8 +115,7 @@ onAuthStateChanged(auth, (user) => {
     }
     synchronizeDashboardData();
 });
-
-loginBtn.addEventListener('click', () => signInWithRedirect(auth, googleAuthProvider).catch(e => console.error(e)));
+loginBtn.addEventListener('click', () => signInWithPopup(auth, googleAuthProvider).catch(e => console.error(e)));
 logoutBtn.addEventListener('click', () => signOut(auth).catch(e => console.error(e)));
 
 // ==========================================================================
