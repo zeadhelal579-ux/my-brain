@@ -1164,3 +1164,94 @@ mark {
     .gallery-delete-btn:hover {
         color: #ff5f56;
     }
+
+/* ==========================================================================
+   Responsive Media Queries (Mobile & Tablet)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* تظبيط النافذة الأساسية عشان تاخد شاشة الموبايل بالكامل */
+    .mac-window {
+        flex-direction: column;
+        width: 100vw;
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+    }
+
+    /* تظبيط القايمة الجانبية عشان تكون فوق المحتوى */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 250px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 15px;
+    }
+
+    /* ترتيب زراير القايمة عشان ماتاخدش مساحة كبيرة بالطول */
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .nav-links li {
+            margin-bottom: 0;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+    /* تظبيط مساحة المحتوى الأساسي */
+    .main-content {
+        padding: 20px;
+        width: 100%;
+    }
+
+    /* تظبيط النوتس (الكروت) عشان تيجي تحت بعضها مش جنب بعض */
+    .cards-grid,
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* تظبيط شاشة الرسم والأدوات */
+    .drawing-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .drawing-toolbar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    #pen-size-range {
+        transform: none;
+        margin: 0;
+        width: 100px;
+    }
+
+    .drawing-side-panel {
+        width: 100%;
+    }
+
+    /* تظبيط النوافذ المنبثقة (Modals) وشريط الإضافة السريعة */
+    .quick-capture-bar {
+        width: 90vw;
+    }
+
+    .note-modal {
+        width: 95vw;
+        padding: 15px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .study-timer-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
