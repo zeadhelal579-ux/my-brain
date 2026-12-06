@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Responsive Media Queries (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .drawing-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .drawing-toolbar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .tool-group {
+        width: auto;
+        flex-direction: row;
+    }
+
+    .swatches {
+        flex-direction: row;
+    }
+
+    #pen-size-range {
+        transform: none;
+        margin: 0;
+        width: 90px;
+    }
+
+    .drawing-canvas-area {
+        height: 360px;
+    }
+
+    .drawing-side-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .mac-window {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+    }
+
+    .header-left .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 268px;
+        z-index: 2500;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 12px 0 32px rgba(0, 0, 0, 0.55);
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 2400;
+    }
+
+    .sidebar-close-btn {
+        display: inline-flex;
+    }
+
+    .main-content {
+        padding: 18px 16px;
+        width: 100%;
+    }
+
+    .content-header {
+        margin-bottom: 16px;
+    }
+
+    .header-section-title {
+        font-size: 19px;
+    }
+
+    .cards-grid,
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-inputs-container {
+        flex-wrap: wrap;
+    }
+
+    .book-inputs-container .split-input {
+        max-width: none;
+        min-width: 90px;
+    }
+
+    .note-modal {
+        width: 96vw;
+        padding: 16px;
+        max-height: 92dvh;
+    }
+
+    .study-timer-box {
+        width: 100%;
+    }
+
+    .undo-toast,
+    .app-toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        justify-content: space-between;
+    }
+
+    .app-toast {
+        bottom: 72px;
+    }
+}

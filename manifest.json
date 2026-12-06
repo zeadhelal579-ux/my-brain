@@ -1,0 +1,9 @@
+{
+  "name": "My Brain",
+  "short_name": "My Brain",
+  "description": "Personal all-in-one notes, tasks, university, meetings, books, and drawing workspace.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111513",
+  "theme_color": "#19211d"
+}
